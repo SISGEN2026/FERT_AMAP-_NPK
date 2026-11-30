@@ -1360,7 +1360,7 @@
         { ano: 2, pEscala: "11 – 20", kEscala: "0.11 – 0.23", pMin: 11, pMax: 20, kMin: 0.11, kMax: 0.23, n: 0, nCobertura: 100, p: 0, pCobertura: 33, k: 0, kCobertura: 67 }, 
         { ano: 3, pEscala: "11 – 20", kEscala: "0.11 – 0.23", pMin: 11, pMax: 20, kMin: 0.11, kMax: 0.23, n: 0, nCobertura: 200, p: 0, pCobertura: 50, k: 0, kCobertura: 117 }, 
         { ano: 4, pEscala: "11 – 20", kEscala: "0.11 – 0.23", pMin: 11, pMax: 20, kMin: 0.11, kMax: 0.23, n: 0, nCobertura: 333, p: 0, pCobertura: 75, k: 0, kCobertura: 217 } ],
-      "SOJA": [ { ano: 1, pEscala: "9 – 15", kEscala: "0.11 – 0.23", pMin: 9, pMax: 15, kMin: 0.11, kMax: 0.23, n: 5, nCobertura: 0, p: 75, pCobertura: 0, k: 30, kCobertura: 30 } ]
+      "SOJA": [ { ano: 1, pEscala: "9 – 15", kEscala: "0.11 – 0.15", pMin: 9, pMax: 15, kMin: 0.11, kMax: 0.15, n: 5, nCobertura: 0, p: 75, pCobertura: 0, k: 30, kCobertura: 30 } ]
     };
     const tabelaNivelAlto = {
       "ABACAXI": [ 
@@ -1424,7 +1424,7 @@
         { ano: 2, pEscala: ">20", kEscala: ">0.23", pMin: 20.01, pMax: Infinity, kMin: 0.2301, kMax: Infinity, n: 0, nCobertura: 100, p: 0, pCobertura: 17, k: 0, kCobertura: 33 }, 
         { ano: 3, pEscala: ">20", kEscala: ">0.23", pMin: 20.01, pMax: Infinity, kMin: 0.2301, kMax: Infinity, n: 0, nCobertura: 200, p: 0, pCobertura: 25, k: 0, kCobertura: 50 }, 
         { ano: 4, pEscala: ">20", kEscala: ">0.23", pMin: 20.01, pMax: Infinity, kMin: 0.2301, kMax: Infinity, n: 0, nCobertura: 333, p: 0, pCobertura: 37, k: 0, kCobertura: 83 } ],
-      "SOJA": [ { ano: 1, pEscala: ">15", kEscala: ">0.23", pMin: 15.01, pMax: Infinity, kMin: 0.2301, kMax: Infinity, n: 5, nCobertura: 0, p: 50, pCobertura: 0, k: 30, kCobertura: 0 } ]
+      "SOJA": [ { ano: 1, pEscala: ">15", kEscala: ">0.15", pMin: 15.01, pMax: Infinity, kMin: 0.1501, kMax: Infinity, n: 5, nCobertura: 0, p: 50, pCobertura: 0, k: 30, kCobertura: 0 } ]
     };
     const tabelaRecomendacoesCultura = {
       "ABACAXI": [
@@ -1526,7 +1526,8 @@
         "Para converter a recomendação do fertilizante de <strong>kg/ha</strong> para <strong>g/planta</strong> (ou g/cova), divide-se a dose recomendada pela densidade de plantio (plantas/ha) e multiplica-se o resultado por 1.000.",
       ],
       "SOJA": [
-        "A INSERIR",      
+        "O espaçamento recomendado em regiões de alta pluviosidade e umidade é de 0,45 m a 0,60 m entre linhas (sendo 0,5 m o mais comum), com 12 a 14 sementes por metro linear (germinação corrigida para 100%). A população final varia entre 200 mil e 350 mil plantas/ha, em função da cultivar, da época de semeadura e do nível tecnológico.",      
+        "Aplicar o fósforo (P₂O₅) integralmente no plantio. Para o potássio (K₂O) em cobertura, aplicar as doses mais baixas em parcela única aos 20 dias após o plantio e dividir as doses mais elevadas em duas parcelas iguais, aos 20 e 40 dias."
       ],
     };
     function getTabelaN(nivel = 'BAIXO') {
