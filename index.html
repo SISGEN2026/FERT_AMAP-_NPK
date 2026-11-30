@@ -665,7 +665,6 @@
       <button type="button" class="tab-button" onclick="switchTab('RELATORIO')">RELATÓRIO</button>
       <button type="button" class="tab-button" onclick="switchTab('INSUMOS')">INSUMOS</button>
       <button type="button" class="tab-button" onclick="switchTab('DIZERES')">DIZERES TÉCNICOS</button>
-      <button type="button" class="tab-button" onclick="acessarEditor()">EDITOR</button>
     </nav>
     <main class="main-content">
       <!-- ABA ANÁLISE DE SOLO -->
@@ -842,25 +841,6 @@
             </tbody>
           </table>
         </div>
-        <h3 style="margin-top: 20px; color: var(--primary-color);">Recomendação Teórica dos Nutrientes para a Cultura (Plantio/Semeio)</h3>
-        <div class="table-container">
-          <table class="table-compact">
-            <thead>
-              <tr>
-                <th style="text-align: center;">N (kg/ha)</th>
-                <th style="text-align: center;">P₂O₅ (kg/ha)</th>
-                <th style="text-align: center;">K₂O (kg/ha)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td id="dose_n" style="text-align: center;">0</td>
-                <td id="dose_p2o5" style="text-align: center;">0</td>
-                <td id="dose_k2o" style="text-align: center;">0</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
         <h3 style="margin-top: 20px; color: var(--primary-color);">Fertilizantes Calculados Individualmente</h3>
         <div class="table-container">
           <table class="table-compact">
@@ -1004,202 +984,12 @@
         </div>
         </div>
       </section>
-      <!-- ABA EDITOR -->
-      <section id="tab-EDITOR" class="tab-content">
-        <h2>Editor de Culturas e Parâmetros</h2>
-        
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-          <button type="button" class="btn-action" onclick="importarDados()" style="background-color: var(--primary-color); color: white; padding: 8px 12px;">
-            📥 Importar Dados
-          </button>
-          <button type="button" class="btn-action" onclick="exportarDados()" style="background-color: var(--primary-color); color: white; padding: 8px 12px;">
-            📤 Exportar Dados
-          </button>
-          <button type="button" class="btn-action" onclick="sairEditor()" style="background-color: #d32f2f; color: white; padding: 8px 12px;">
-            🚪 Sair do Editor
-          </button>
-          <input type="file" id="file_import_json" style="display:none" accept=".json" onchange="processarArquivoImportacao(event)">
-        </div>
-        
-        <div class="side-bar-container" style="margin-bottom: 20px;">
-          <div class="side-bar-label">NOVA CULTURA</div>
-          <div class="side-bar-content">
-            <h3 style="color: var(--primary-color); margin-bottom: 10px;">Adicionar Nova Cultura</h3>
-            
-            <div class="sub-group-title">Identificação e V2</div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_cultura_nome">Cultura Desejada (&lt;option value&gt;):</label>
-                <input type="text" id="ed_cultura_nome" placeholder="Ex: TRIGO">
-              </div>
-              <div class="form-group">
-                <label for="ed_v2_val">Valor V2 % (const tabelaV2=):</label>
-                <input type="number" id="ed_v2_val" value="60" step="1">
-              </div>
-            </div>
-            
-            <div class="sub-group-title">const tabelaNivelBaixo</div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_b_ano">ano:</label>
-                <input type="number" id="ed_b_ano" value="1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_pescala">pEscala (pMin / pMax):</label>
-                <input type="text" id="ed_b_pescala" value="0 – 10">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_kescala">kEscala (kMin / kMax):</label>
-                <input type="text" id="ed_b_kescala" value="0 - 0.10">
-              </div>
-            </div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_b_n">n:</label>
-                <input type="number" id="ed_b_n" value="30" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_ncob">nCobertura:</label>
-                <input type="number" id="ed_b_ncob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_p">p:</label>
-                <input type="number" id="ed_b_p" value="80" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_pcob">pCobertura:</label>
-                <input type="number" id="ed_b_pcob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_k">k:</label>
-                <input type="number" id="ed_b_k" value="60" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_b_kcob">kCobertura:</label>
-                <input type="number" id="ed_b_kcob" value="0" step="0.1">
-              </div>
-            </div>
-            
-            <div class="sub-group-title">const tabelaNivelMedio</div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_m_ano">ano:</label>
-                <input type="number" id="ed_m_ano" value="1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_pescala">pEscala (pMin / pMax):</label>
-                <input type="text" id="ed_m_pescala" value="11 – 20">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_kescala">kEscala (kMin / kMax):</label>
-                <input type="text" id="ed_m_kescala" value="0.11 – 0.23">
-              </div>
-            </div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_m_n">n:</label>
-                <input type="number" id="ed_m_n" value="30" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_ncob">nCobertura:</label>
-                <input type="number" id="ed_m_ncob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_p">p:</label>
-                <input type="number" id="ed_m_p" value="60" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_pcob">pCobertura:</label>
-                <input type="number" id="ed_m_pcob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_k">k:</label>
-                <input type="number" id="ed_m_k" value="40" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_m_kcob">kCobertura:</label>
-                <input type="number" id="ed_m_kcob" value="0" step="0.1">
-              </div>
-            </div>
-            
-            <div class="sub-group-title">const tabelaNivelAlto</div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_a_ano">ano:</label>
-                <input type="number" id="ed_a_ano" value="1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_pescala">pEscala (pMin / pMax):</label>
-                <input type="text" id="ed_a_pescala" value=">20">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_kescala">kEscala (kMin / kMax):</label>
-                <input type="text" id="ed_a_kescala" value=">0.23">
-              </div>
-            </div>
-            <div class="form-group-row">
-              <div class="form-group">
-                <label for="ed_a_n">n:</label>
-                <input type="number" id="ed_a_n" value="30" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_ncob">nCobertura:</label>
-                <input type="number" id="ed_a_ncob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_p">p:</label>
-                <input type="number" id="ed_a_p" value="30" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_pcob">pCobertura:</label>
-                <input type="number" id="ed_a_pcob" value="0" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_k">k:</label>
-                <input type="number" id="ed_a_k" value="20" step="0.1">
-              </div>
-              <div class="form-group">
-                <label for="ed_a_kcob">kCobertura:</label>
-                <input type="number" id="ed_a_kcob" value="0" step="0.1">
-              </div>
-            </div>
-            <div style="margin-top: 15px; text-align: center;">
-              <button type="button" onclick="adicionarNovaCultura()" style="background-color: var(--green-header); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: bold; cursor: pointer;">
-                ➕ Adicionar Cultura e Criar Linhas de Código
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <div class="form-group" style="margin-top: 15px;">
-          <label for="ed_codigo_gerado"><strong>Linhas de Código Criadas para a Inserção dos Dados:</strong></label>
-          <textarea id="ed_codigo_gerado" rows="14" readonly style="width:100%; font-family: monospace; font-size: 0.8rem; background: #f8f9fa; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); color: #333;"></textarea>
-        </div>
-      </section>
     </main>
     <footer style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; font-size: 0.75rem; background-color: #ffffff; padding: 5px 0; z-index: 1000; box-shadow: 0 -2px 5px rgba(0,0,0,0.05);">
       <p style="margin: 0;">&copy; Embrapa 2026.</p>
     </footer>
   </div>
   <script>
-    let editorAutenticado = false;
-    function acessarEditor() {
-      if (!editorAutenticado) {
-        const senha = prompt("Digite a senha de acesso ao Editor:");
-        if (senha === "Xt5kwfxi#" || senha === "Xt5kwfxi$" || senha === "Xt5kwfxi%") {
-          editorAutenticado = true;
-          switchTab('EDITOR');
-        } else if (senha !== null) {
-          alert("Senha incorreta!");
-        }
-      } else {
-        switchTab('EDITOR');
-      }
-    }
-    function sairEditor() {
-      editorAutenticado = false;
-      switchTab('ANALISE');
-    }
     function sincronizarCamposIdentificacao() {
       const pares = [
         ['solicitante', 'relatorio_solicitante'],
@@ -1736,22 +1526,6 @@
       const dose_k2o_plantio = dadosK_Ano1.k || 0;
       const dose_k2o_cobertura = dadosK_Ano1.kCobertura || 0;
       const dose_k2o = dose_k2o_plantio + dose_k2o_cobertura;
-      
-      const elemDoseN = document.getElementById('dose_n');
-      if (elemDoseN) {
-        if ('value' in elemDoseN && elemDoseN.tagName === 'INPUT') elemDoseN.value = dose_n;
-        else elemDoseN.innerText = dose_n;
-      }
-      const elemDoseP = document.getElementById('dose_p2o5');
-      if (elemDoseP) {
-        if ('value' in elemDoseP && elemDoseP.tagName === 'INPUT') elemDoseP.value = dose_p2o5;
-        else elemDoseP.innerText = dose_p2o5;
-      }
-      const elemDoseK = document.getElementById('dose_k2o');
-      if (elemDoseK) {
-        if ('value' in elemDoseK && elemDoseK.tagName === 'INPUT') elemDoseK.value = dose_k2o;
-        else elemDoseK.innerText = dose_k2o;
-      }
       
       const listaAnos = getListaAnos(tabelaN, selCultura);
       const culturasSemeio = ["FEIJÃO-CAUPI", "MELANCIA", "MILHO", "SOJA"];
@@ -2436,17 +2210,7 @@
         ],
         ['left', 'center', 'center']
       );
-      // 6. Tabela: Recomendação Teórica dos Nutrientes
-      desenharTituloSecao('Recomendação Teórica dos Nutrientes para a Cultura (Plantio/Semeio)');
-      desenharTabela(
-        [contentWidth / 3, contentWidth / 3, contentWidth / 3],
-        ['N (kg/ha)', 'P₂O₅ (kg/ha)', 'K₂O (kg/ha)'],
-        [
-          [extrairTextoLimpo('dose_n'), extrairTextoLimpo('dose_p2o5'), extrairTextoLimpo('dose_k2o')]
-        ],
-        ['center', 'center', 'center']
-      );
-      // 7. Tabela: Fertilizantes Calculados Individualmente
+      // 6. Tabela: Fertilizantes Calculados Individualmente
       desenharTituloSecao('Fertilizantes Calculados Individualmente');
       desenharTabela(
         [contentWidth * 0.45, contentWidth * 0.33, contentWidth * 0.22],
@@ -2460,7 +2224,7 @@
         ],
         ['left', 'left', 'right']
       );
-      // 8. Tabela: Formulação e Adubação Agrupada
+      // 7. Tabela: Formulação e Adubação Agrupada
       desenharTituloSecao('Formulação e Adubação Agrupada');
       desenharTabela(
         [contentWidth * 0.40, contentWidth * 0.20, contentWidth * 0.20, contentWidth * 0.20],
@@ -2481,7 +2245,7 @@
         ],
         ['left', 'center', 'center', 'center']
       );
-      // 9. Recomendações Adicionais da Cultura (quando visível)
+      // 8. Recomendações Adicionais da Cultura (quando visível)
       const containerRec = document.getElementById('container-recomendacoes-cultura');
       const textoRecEl = document.getElementById('texto-recomendacoes-cultura');
       if (containerRec && containerRec.style.display !== 'none' && textoRecEl) {
@@ -2545,7 +2309,7 @@
           }
         }
       }
-      // 10. Nota Técnica (#nota-cobertura)
+      // 9. Nota Técnica (#nota-cobertura)
       const notaTxt = extrairTextoLimpo('nota-cobertura');
       if (notaTxt) {
         const linhasNota = quebrarTextoEmLinhas(notaTxt, contentWidth - 16, 7.8, true);
@@ -2563,7 +2327,7 @@
         });
         y -= (hNota + 10);
       }
-      // 11. Observações Técnicas Complementares
+      // 10. Observações Técnicas Complementares
       desenharTituloSecao('Observações Técnicas Complementares');
       const obsTxt = extrairTextoLimpo('obs_tecnicas');
       const linhasObs = obsTxt ? quebrarTextoEmLinhas(obsTxt, contentWidth - 16, 8.2, false) : [];
@@ -2580,7 +2344,7 @@
         yObs -= 11.5;
       });
       y -= (hObs + 10);
-      // 12. Rodapé em todas as páginas (© Embrapa 2026. + paginação)
+      // 11. Rodapé em todas as páginas (© Embrapa 2026. + paginação)
       const totalPaginas = paginas.length;
       paginas.forEach((comandos, idx) => {
         const rodapeCentro = '© Embrapa 2026.';
@@ -2772,181 +2536,6 @@
         const ano = hoje.getFullYear();
         elemData.innerText = `${dia}/${mes}/${ano}`;
       }
-    }
-    function parseEscala(escalaStr, isK = false) {
-      if (!escalaStr) return { min: 0, max: isK ? 0.10 : 10 };
-      let str = escalaStr.replace('–', '-').replace(/\s+/g, '').trim();
-      if (str.includes('-')) {
-        let parts = str.split('-');
-        let pMin = parseFloat(parts[0]) || 0;
-        let pMax = parseFloat(parts[1]) || 0;
-        return { min: pMin, max: pMax };
-      } else if (str.startsWith('>')) {
-        let val = parseFloat(str.substring(1)) || 0;
-        return { min: val + 0.001, max: Infinity };
-      } else if (str.startsWith('<')) {
-        let val = parseFloat(str.substring(1)) || 0;
-        return { min: 0, max: val - 0.01 };
-      }
-      return { min: 0, max: isK ? 0.10 : 10 };
-    }
-    function adicionarNovaCultura() {
-      const nomeRaw = document.getElementById('ed_cultura_nome').value;
-      if (!nomeRaw || !nomeRaw.trim()) {
-        alert("Por favor, informe o nome da cultura.");
-        return;
-      }
-      const nome = nomeRaw.trim().toUpperCase();
-      const v2Val = parseFloat(document.getElementById('ed_v2_val').value) || 60;
-      
-      const bAno = parseInt(document.getElementById('ed_b_ano').value) || 1;
-      const bPEscala = document.getElementById('ed_b_pescala').value.trim();
-      const bKEscala = document.getElementById('ed_b_kescala').value.trim();
-      const bP = parseEscala(bPEscala, false);
-      const bK = parseEscala(bKEscala, true);
-      const bData = {
-        ano: bAno, pEscala: bPEscala, kEscala: bKEscala,
-        pMin: bP.min, pMax: bP.max, kMin: bK.min, kMax: bK.max,
-        n: parseFloat(document.getElementById('ed_b_n').value) || 0,
-        nCobertura: parseFloat(document.getElementById('ed_b_ncob').value) || 0,
-        p: parseFloat(document.getElementById('ed_b_p').value) || 0,
-        pCobertura: parseFloat(document.getElementById('ed_b_pcob').value) || 0,
-        k: parseFloat(document.getElementById('ed_b_k').value) || 0,
-        kCobertura: parseFloat(document.getElementById('ed_b_kcob').value) || 0
-      };
-      
-      const mAno = parseInt(document.getElementById('ed_m_ano').value) || 1;
-      const mPEscala = document.getElementById('ed_m_pescala').value.trim();
-      const mKEscala = document.getElementById('ed_m_kescala').value.trim();
-      const mP = parseEscala(mPEscala, false);
-      const mK = parseEscala(mKEscala, true);
-      const mData = {
-        ano: mAno, pEscala: mPEscala, kEscala: mKEscala,
-        pMin: mP.min, pMax: mP.max, kMin: mK.min, kMax: mK.max,
-        n: parseFloat(document.getElementById('ed_m_n').value) || 0,
-        nCobertura: parseFloat(document.getElementById('ed_m_ncob').value) || 0,
-        p: parseFloat(document.getElementById('ed_m_p').value) || 0,
-        pCobertura: parseFloat(document.getElementById('ed_m_pcob').value) || 0,
-        k: parseFloat(document.getElementById('ed_m_k').value) || 0,
-        kCobertura: parseFloat(document.getElementById('ed_m_kcob').value) || 0
-      };
-      
-      const aAno = parseInt(document.getElementById('ed_a_ano').value) || 1;
-      const aPEscala = document.getElementById('ed_a_pescala').value.trim();
-      const aKEscala = document.getElementById('ed_a_kescala').value.trim();
-      const aP = parseEscala(aPEscala, false);
-      const aK = parseEscala(aKEscala, true);
-      const aData = {
-        ano: aAno, pEscala: aPEscala, kEscala: aKEscala,
-        pMin: aP.min, pMax: aP.max, kMin: aK.min, kMax: aK.max,
-        n: parseFloat(document.getElementById('ed_a_n').value) || 0,
-        nCobertura: parseFloat(document.getElementById('ed_a_ncob').value) || 0,
-        p: parseFloat(document.getElementById('ed_a_p').value) || 0,
-        pCobertura: parseFloat(document.getElementById('ed_a_pcob').value) || 0,
-        k: parseFloat(document.getElementById('ed_a_k').value) || 0,
-        kCobertura: parseFloat(document.getElementById('ed_a_kcob').value) || 0
-      };
-      
-      tabelaV2[nome] = v2Val;
-      tabelaNivelBaixo[nome] = [bData];
-      tabelaNivelMedio[nome] = [mData];
-      tabelaNivelAlto[nome] = [aData];
-      
-      const selectCultura = document.getElementById('cultura');
-      let existe = Array.from(selectCultura.options).some(opt => opt.value === nome);
-      if (!existe) {
-        const opt = document.createElement('option');
-        opt.value = nome;
-        opt.innerText = nome;
-        selectCultura.appendChild(opt);
-      }
-      
-      const bMaxStr = bData.pMax === Infinity ? 'Infinity' : bData.pMax;
-      const bKMaxStr = bData.kMax === Infinity ? 'Infinity' : bData.kMax;
-      const mMaxStr = mData.pMax === Infinity ? 'Infinity' : mData.pMax;
-      const mKMaxStr = mData.kMax === Infinity ? 'Infinity' : mData.kMax;
-      const aMaxStr = aData.pMax === Infinity ? 'Infinity' : aData.pMax;
-      const aKMaxStr = aData.kMax === Infinity ? 'Infinity' : aData.kMax;
-      const codigo = `// --- Linhas geradas para a cultura: ${nome} ---
-// 1. Inserir no <select id="cultura">:
-<option value="${nome}">${nome}</option>
-// 2. Inserir em tabelaV2:
-"${nome}": ${v2Val}
-// 3. Inserir em tabelaNivelBaixo:
-"${nome}": [
-  { ano: ${bData.ano}, pEscala: "${bData.pEscala}", kEscala: "${bData.kEscala}", pMin: ${bData.pMin}, pMax: ${bMaxStr}, kMin: ${bData.kMin}, kMax: ${bKMaxStr}, n: ${bData.n}, nCobertura: ${bData.nCobertura}, p: ${bData.p}, pCobertura: ${bData.pCobertura}, k: ${bData.k}, kCobertura: ${bData.kCobertura} }
-]
-// 4. Inserir em tabelaNivelMedio:
-"${nome}": [
-  { ano: ${mData.ano}, pEscala: "${mData.pEscala}", kEscala: "${mData.kEscala}", pMin: ${mData.pMin}, pMax: ${mMaxStr}, kMin: ${mData.kMin}, kMax: ${mKMaxStr}, n: ${mData.n}, nCobertura: ${mData.nCobertura}, p: ${mData.p}, pCobertura: ${mData.pCobertura}, k: ${mData.k}, kCobertura: ${mData.kCobertura} }
-]
-// 5. Inserir em tabelaNivelAlto:
-"${nome}": [
-  { ano: ${aData.ano}, pEscala: "${aData.pEscala}", kEscala: "${aData.kEscala}", pMin: ${aData.pMin}, pMax: ${aMaxStr}, kMin: ${aData.kMin}, kMax: ${aKMaxStr}, n: ${aData.n}, nCobertura: ${aData.nCobertura}, p: ${aData.p}, pCobertura: ${aData.pCobertura}, k: ${aData.k}, kCobertura: ${aData.kCobertura} }
-]`;
-      document.getElementById('ed_codigo_gerado').value = codigo;
-      alert(`Cultura "${nome}" adicionada com sucesso ao sistema e linhas de código geradas!`);
-    }
-    function exportarDados() {
-      const dados = {
-        tabelaV2: tabelaV2,
-        tabelaNivelBaixo: tabelaNivelBaixo,
-        tabelaNivelMedio: tabelaNivelMedio,
-        tabelaNivelAlto: tabelaNivelAlto,
-        precos: {
-          preco_calcario: parseVal('preco_calcario'),
-          preco_samonio: parseVal('preco_samonio'),
-          preco_ureia: parseVal('preco_ureia'),
-          preco_sfs: parseVal('preco_sfs'),
-          preco_sft: parseVal('preco_sft'),
-          preco_kcl: parseVal('preco_kcl')
-        }
-      };
-      const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'dados_fertamapa.json';
-      a.click();
-    }
-    function importarDados() {
-      document.getElementById('file_import_json').click();
-    }
-    function processarArquivoImportacao(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const dados = JSON.parse(e.target.result);
-          if (dados.tabelaV2) Object.assign(tabelaV2, dados.tabelaV2);
-          if (dados.tabelaNivelBaixo) Object.assign(tabelaNivelBaixo, dados.tabelaNivelBaixo);
-          if (dados.tabelaNivelMedio) Object.assign(tabelaNivelMedio, dados.tabelaNivelMedio);
-          if (dados.tabelaNivelAlto) Object.assign(tabelaNivelAlto, dados.tabelaNivelAlto);
-          
-          const selectCultura = document.getElementById('cultura');
-          Object.keys(tabelaV2).forEach(cult => {
-            let existe = Array.from(selectCultura.options).some(opt => opt.value === cult);
-            if (!existe) {
-              const opt = document.createElement('option');
-              opt.value = cult;
-              opt.innerText = cult;
-              selectCultura.appendChild(opt);
-            }
-          });
-          if (dados.precos) {
-            Object.keys(dados.precos).forEach(key => {
-              const el = document.getElementById(key);
-              if (el) el.value = dados.precos[key];
-            });
-            salvarPrecos();
-          }
-          alert("Dados importados com sucesso!");
-          calcular();
-        } catch (err) {
-          alert("Erro ao ler o arquivo JSON de importação: " + err.message);
-        }
-      };
-      reader.readAsText(file);
     }
     window.onload = function() {
       carregarPrecos();
