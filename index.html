@@ -1405,10 +1405,10 @@
       const custo = (qFosfato * precoFosfato) + (compSamonio * precoSamonio) + (compSft * precoSft);
       let textoQtd = `${formatNum(qFosfato)}`;
       if (compSamonio > 0) {
-        textoQtd += ` + ${formatNum(compSamonio)} de S. de Amônio`;
+        textoQtd += ` + ${formatNum(compSamonio)} de Sulf. de Amônio`;
       }
       if (compSft > 0) {
-        textoQtd += `+${formatNum(compSft)} de SFT`;
+        textoQtd += `+ ${formatNum(compSft)} de SFT`;
       }
       return {
         qFosfato,
@@ -2395,13 +2395,13 @@
             extrairLinhasRicasCelula('g2-custo')
           ],
           [
-            [{ segments: [{ text: 'Grupo 3: ', bold: true }, { text: 'DAP + Sulf. de Amônio + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            [{ segments: [{ text: 'Grupo 3: ', bold: true }, { text: '(DAP+Sulf. de Amônio) + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
             extrairLinhasRicasCelula('g3-formula'),
             extrairLinhasRicasCelula('g3-qtd'),
             extrairLinhasRicasCelula('g3-custo')
           ],
           [
-            [{ segments: [{ text: 'Grupo 4: ', bold: true }, { text: 'MAP + Sulf. de Amônio + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            [{ segments: [{ text: 'Grupo 4: ', bold: true }, { text: '(MAP+Sulf. de Amônio) + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
             extrairLinhasRicasCelula('g4-formula'),
             extrairLinhasRicasCelula('g4-qtd'),
             extrairLinhasRicasCelula('g4-custo')
