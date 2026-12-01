@@ -873,6 +873,16 @@
                 <td id="fc-sft-valor" class="col-nowrap text-right" style="display: none;">R$ 0,00</td>
               </tr>
               <tr>
+                <td>Fosfato Diamônico (DAP)</td>
+                <td id="fc-dap-peso" class="col-nowrap text-left">0.00</td>
+                <td id="fc-dap-valor" class="col-nowrap text-right" style="display: none;">R$ 0,00</td>
+              </tr>
+              <tr>
+                <td>Fosfato Monoamônico (MAP)</td>
+                <td id="fc-map-peso" class="col-nowrap text-left">0.00</td>
+                <td id="fc-map-valor" class="col-nowrap text-right" style="display: none;">R$ 0,00</td>
+              </tr>
+              <tr>
                 <td>Cloreto de Potássio (KCl)</td>
                 <td id="fc-kcl-peso" class="col-nowrap text-left">0.00</td>
                 <td id="fc-kcl-valor" class="col-nowrap text-right" style="display: none;">R$ 0,00</td>
@@ -903,6 +913,18 @@
                 <td id="g2-formula" class="col-nowrap text-center">0 - 0 - 0</td>
                 <td id="g2-qtd" class="col-nowrap text-center">0.00 kg/ha</td>
                 <td id="g2-custo" class="col-nowrap text-center">R$ 0,00</td>
+              </tr>
+              <tr>
+                <td><strong>Grupo 3:</strong> DAP + Sulf. de Amônio + KCl</td>
+                <td id="g3-formula" class="col-nowrap text-center">0 - 0 - 0</td>
+                <td id="g3-qtd" class="col-nowrap text-center">0.00 kg/ha</td>
+                <td id="g3-custo" class="col-nowrap text-center">R$ 0,00</td>
+              </tr>
+              <tr>
+                <td><strong>Grupo 4:</strong> MAP + Sulf. de Amônio + KCl</td>
+                <td id="g4-formula" class="col-nowrap text-center">0 - 0 - 0</td>
+                <td id="g4-qtd" class="col-nowrap text-center">0.00 kg/ha</td>
+                <td id="g4-custo" class="col-nowrap text-center">R$ 0,00</td>
               </tr>
             </tbody>
           </table>
@@ -954,6 +976,16 @@
                 <td>Superfosfato Triplo</td>
                 <td>41% P₂O₅, 10% Ca</td>
                 <td><input type="number" class="input-table-price" id="preco_sft" value="0,00" step="0.01" oninput="salvarEcalcular()"></td>
+              </tr>
+              <tr>
+                <td>Fosfato Diamônico (DAP)</td>
+                <td>17% N, 45% P₂O₅</td>
+                <td><input type="number" class="input-table-price" id="preco_dap" value="0,00" step="0.01" oninput="salvarEcalcular()"></td>
+              </tr>
+              <tr>
+                <td>Fosfato Monoamônico (MAP)</td>
+                <td>9% N, 48% P₂O₅</td>
+                <td><input type="number" class="input-table-price" id="preco_map" value="0,00" step="0.01" oninput="salvarEcalcular()"></td>
               </tr>
               <tr>
                 <td>Cloreto de Potássio</td>
@@ -1362,6 +1394,30 @@
       if (isNaN(num)) return "0,00";
       return num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
+    function calcularFosfatoComComplemento(dn, dp, percN, percP, precoFosfato, precoSamonio, precoSft) {
+      const qFosfato = dp > 0 ? dp / percP : 0;
+      const nFornecido = qFosfato * percN;
+      const pFornecido = qFosfato * percP;
+      const nFaltante = Math.max(0, dn - nFornecido);
+      const pFaltante = Math.max(0, dp - pFornecido);
+      const compSamonio = nFaltante / 0.20;
+      const compSft = pFaltante / 0.41;
+      const custo = (qFosfato * precoFosfato) + (compSamonio * precoSamonio) + (compSft * precoSft);
+      let textoQtd = `${formatNum(qFosfato)}`;
+      if (compSamonio > 0) {
+        textoQtd += `+${formatNum(compSamonio)} de S. de Amônio`;
+      }
+      if (compSft > 0) {
+        textoQtd += `+${formatNum(compSft)} de SFT`;
+      }
+      return {
+        qFosfato,
+        compSamonio,
+        compSft,
+        custo,
+        textoQtd
+      };
+    }
     
     function atualizarCultura() {
       const sel = document.getElementById('cultura').value;
@@ -1535,6 +1591,8 @@
       const preco_ureia = parseVal('preco_ureia', 0);
       const preco_sfs = parseVal('preco_sfs', 0);
       const preco_sft = parseVal('preco_sft', 0);
+      const preco_dap = parseVal('preco_dap', 0);
+      const preco_map = parseVal('preco_map', 0);
       const preco_kcl = parseVal('preco_kcl', 0);
       if (listaAnos.length <= 1) {
         const samonio_peso = dose_n / 0.20;
@@ -1552,6 +1610,8 @@
         const sft_peso = dose_p2o5 / 0.41;
         const sft_plantio = dose_p2o5_plantio / 0.41;
         const sft_cob = dose_p2o5_cobertura / 0.41;
+        const dapRes = calcularFosfatoComComplemento(dose_n, dose_p2o5, 0.17, 0.45, preco_dap, preco_samonio, preco_sft);
+        const mapRes = calcularFosfatoComComplemento(dose_n, dose_p2o5, 0.09, 0.48, preco_map, preco_samonio, preco_sft);
         
         const kcl_peso = dose_k2o / 0.50;
         const kcl_plantio = dose_k2o_plantio / 0.50;
@@ -1574,6 +1634,10 @@
         }
         document.getElementById('fc-sfs-valor').innerText = "R$ " + formatMoeda(sfs_peso * preco_sfs);
         document.getElementById('fc-sft-valor').innerText = "R$ " + formatMoeda(sft_peso * preco_sft);
+        document.getElementById('fc-dap-peso').innerText = dapRes.textoQtd;
+        document.getElementById('fc-dap-valor').innerText = "R$ " + formatMoeda(dapRes.custo);
+        document.getElementById('fc-map-peso').innerText = mapRes.textoQtd;
+        document.getElementById('fc-map-valor').innerText = "R$ " + formatMoeda(mapRes.custo);
         if (dose_k2o_cobertura > 0) {
           document.getElementById('fc-kcl-peso').innerHTML = `${formatNum(kcl_peso)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(kcl_plantio)}<br>Cobertura: ${formatNum(kcl_cob)}</span>`;
         } else {
@@ -1582,6 +1646,8 @@
         document.getElementById('fc-kcl-valor').innerText = "R$ " + formatMoeda(kcl_peso * preco_kcl);
         const g1_total = samonio_peso + sft_peso + kcl_peso;
         const g2_total = ureia_peso + sfs_peso + kcl_peso;
+        const g3_total = dapRes.qFosfato + dapRes.compSamonio + dapRes.compSft + kcl_peso;
+        const g4_total = mapRes.qFosfato + mapRes.compSamonio + mapRes.compSft + kcl_peso;
         if (g1_total > 0) {
           const n_perc = Math.round((dose_n / g1_total) * 100);
           const p_perc = Math.round((dose_p2o5 / g1_total) * 100);
@@ -1606,16 +1672,46 @@
           document.getElementById('g2-qtd').innerText = "0.00 kg/ha";
           document.getElementById('g2-custo').innerText = "R$ 0,00";
         }
+        if (g3_total > 0) {
+          const n_perc = Math.round((dose_n / g3_total) * 100);
+          const p_perc = Math.round((dose_p2o5 / g3_total) * 100);
+          const k_perc = Math.round((dose_k2o / g3_total) * 100);
+          document.getElementById('g3-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
+          document.getElementById('g3-qtd').innerText = formatNum(g3_total) + " kg/ha";
+          document.getElementById('g3-custo').innerText = "R$ " + formatMoeda(dapRes.custo + (kcl_peso * preco_kcl));
+        } else {
+          document.getElementById('g3-formula').innerText = "0 - 0 - 0";
+          document.getElementById('g3-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g3-custo').innerText = "R$ 0,00";
+        }
+        if (g4_total > 0) {
+          const n_perc = Math.round((dose_n / g4_total) * 100);
+          const p_perc = Math.round((dose_p2o5 / g4_total) * 100);
+          const k_perc = Math.round((dose_k2o / g4_total) * 100);
+          document.getElementById('g4-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
+          document.getElementById('g4-qtd').innerText = formatNum(g4_total) + " kg/ha";
+          document.getElementById('g4-custo').innerText = "R$ " + formatMoeda(mapRes.custo + (kcl_peso * preco_kcl));
+        } else {
+          document.getElementById('g4-formula').innerText = "0 - 0 - 0";
+          document.getElementById('g4-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g4-custo').innerText = "R$ 0,00";
+        }
       } else {
         let htmlSamonioPeso = "", htmlSamonioValor = "";
         let htmlUreiaPeso = "", htmlUreiaValor = "";
         let htmlSfsPeso = "", htmlSfsValor = "";
         let htmlSftPeso = "", htmlSftValor = "";
+        let htmlDapPeso = "", htmlDapValor = "";
+        let htmlMapPeso = "", htmlMapValor = "";
         let htmlKclPeso = "", htmlKclValor = "";
         let htmlG1Formula = "", htmlG1Qtd = "", htmlG1Custo = "";
         let htmlG2Formula = "", htmlG2Qtd = "", htmlG2Custo = "";
+        let htmlG3Formula = "", htmlG3Qtd = "", htmlG3Custo = "";
+        let htmlG4Formula = "", htmlG4Qtd = "", htmlG4Custo = "";
         let totalG1Custo = 0;
         let totalG2Custo = 0;
+        let totalG3Custo = 0;
+        let totalG4Custo = 0;
         listaAnos.forEach(anoNum => {
           const dN = getCulturaDados(tabelaN, selCultura, anoNum);
           const dP = getCulturaDados(tabelaP, selCultura, anoNum);
@@ -1627,11 +1723,15 @@
           const p_ureia = dn_tot / 0.45;
           const p_sfs = dp_tot / 0.18;
           const p_sft = dp_tot / 0.41;
+          const dapAno = calcularFosfatoComComplemento(dn_tot, dp_tot, 0.17, 0.45, preco_dap, preco_samonio, preco_sft);
+          const mapAno = calcularFosfatoComComplemento(dn_tot, dp_tot, 0.09, 0.48, preco_map, preco_samonio, preco_sft);
           const p_kcl = dk_tot / 0.50;
           const v_samonio = p_samonio * preco_samonio;
           const v_ureia = p_ureia * preco_ureia;
           const v_sfs = p_sfs * preco_sfs;
           const v_sft = p_sft * preco_sft;
+          const v_dap = dapAno.custo;
+          const v_map = mapAno.custo;
           const v_kcl = p_kcl * preco_kcl;
           const pref = anoNum === 1 ? "Ano 1" : `Ano ${anoNum} (Cobertura)`;
           const prefCurto = anoNum === 1 ? "Ano 1" : `Ano ${anoNum}`;
@@ -1640,30 +1740,44 @@
             htmlUreiaPeso += `<strong>${pref}:</strong> ${formatNum(p_ureia)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dn_p/0.45)} | Cobertura: ${formatNum(dn_c/0.45)}</span>`;
             htmlSfsPeso += `<strong>${pref}:</strong> ${formatNum(p_sfs)}`;
             htmlSftPeso += `<strong>${pref}:</strong> ${formatNum(p_sft)}`;
+            htmlDapPeso += `<strong>${pref}:</strong> ${dapAno.textoQtd}`;
+            htmlMapPeso += `<strong>${pref}:</strong> ${mapAno.textoQtd}`;
             htmlKclPeso += `<strong>${pref}:</strong> ${formatNum(p_kcl)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dk_p/0.50)} | Cobertura: ${formatNum(dk_c/0.50)}</span>`;
             htmlSamonioValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_samonio)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
             htmlUreiaValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_ureia)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
             htmlSfsValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sfs)}`;
             htmlSftValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sft)}`;
+            htmlDapValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_dap)}`;
+            htmlMapValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_map)}`;
             htmlKclValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_kcl)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
           } else {
             htmlSamonioPeso += `<br><strong>${pref}:</strong> ${formatNum(p_samonio)}`;
             htmlUreiaPeso += `<br><strong>${pref}:</strong> ${formatNum(p_ureia)}`;
             htmlSfsPeso += `<br><strong>${pref}:</strong> ${formatNum(p_sfs)}`;
             htmlSftPeso += `<br><strong>${pref}:</strong> ${formatNum(p_sft)}`;
+            htmlDapPeso += `<br><strong>${pref}:</strong> ${dapAno.textoQtd}`;
+            htmlMapPeso += `<br><strong>${pref}:</strong> ${mapAno.textoQtd}`;
             htmlKclPeso += `<br><strong>${pref}:</strong> ${formatNum(p_kcl)}`;
             htmlSamonioValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_samonio)}`;
             htmlUreiaValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_ureia)}`;
             htmlSfsValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sfs)}`;
             htmlSftValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sft)}`;
+            htmlDapValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_dap)}`;
+            htmlMapValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_map)}`;
             htmlKclValor += `<br><strong>${prefCurto}:</strong> R$ ${formatMoeda(v_kcl)}`;
           }
           const g1_tot = p_samonio + p_sft + p_kcl;
           const g2_tot = p_ureia + p_sfs + p_kcl;
+          const g3_tot = dapAno.qFosfato + dapAno.compSamonio + dapAno.compSft + p_kcl;
+          const g4_tot = mapAno.qFosfato + mapAno.compSamonio + mapAno.compSft + p_kcl;
           const custoG1Ano = v_samonio + v_sft + v_kcl;
           const custoG2Ano = v_ureia + v_sfs + v_kcl;
+          const custoG3Ano = v_dap + v_kcl;
+          const custoG4Ano = v_map + v_kcl;
           totalG1Custo += custoG1Ano;
           totalG2Custo += custoG2Ano;
+          totalG3Custo += custoG3Ano;
+          totalG4Custo += custoG4Ano;
           if (g1_tot > 0) {
             const n1 = Math.round((dn_tot / g1_tot) * 100);
             const p1 = Math.round((dp_tot / g1_tot) * 100);
@@ -1688,9 +1802,35 @@
             htmlG2Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
             htmlG2Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
           }
+          if (g3_tot > 0) {
+            const n3 = Math.round((dn_tot / g3_tot) * 100);
+            const p3 = Math.round((dp_tot / g3_tot) * 100);
+            const k3 = Math.round((dk_tot / g3_tot) * 100);
+            htmlG3Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n3} - ${p3} - ${k3}`;
+            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g3_tot)} kg/ha`;
+            htmlG3Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG3Ano)}`;
+          } else {
+            htmlG3Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
+            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG3Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
+          }
+          if (g4_tot > 0) {
+            const n4 = Math.round((dn_tot / g4_tot) * 100);
+            const p4 = Math.round((dp_tot / g4_tot) * 100);
+            const k4 = Math.round((dk_tot / g4_tot) * 100);
+            htmlG4Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n4} - ${p4} - ${k4}`;
+            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g4_tot)} kg/ha`;
+            htmlG4Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG4Ano)}`;
+          } else {
+            htmlG4Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
+            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG4Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
+          }
         });
         htmlG1Custo += `<br><span style="border-top: 1px solid #ccc; background-color: #e0e0e0; display: inline-block; width: 100%; padding-top: 2px;"><strong>Total:</strong> R$ ${formatMoeda(totalG1Custo)}</span>`;
         htmlG2Custo += `<br><span style="border-top: 1px solid #ccc; background-color: #e0e0e0; display: inline-block; width: 100%; padding-top: 2px;"><strong>Total:</strong> R$ ${formatMoeda(totalG2Custo)}</span>`;
+        htmlG3Custo += `<br><span style="border-top: 1px solid #ccc; background-color: #e0e0e0; display: inline-block; width: 100%; padding-top: 2px;"><strong>Total:</strong> R$ ${formatMoeda(totalG3Custo)}</span>`;
+        htmlG4Custo += `<br><span style="border-top: 1px solid #ccc; background-color: #e0e0e0; display: inline-block; width: 100%; padding-top: 2px;"><strong>Total:</strong> R$ ${formatMoeda(totalG4Custo)}</span>`;
         document.getElementById('fc-samonio-peso').innerHTML = htmlSamonioPeso;
         document.getElementById('fc-samonio-valor').innerHTML = htmlSamonioValor;
         document.getElementById('fc-ureia-peso').innerHTML = htmlUreiaPeso;
@@ -1699,6 +1839,10 @@
         document.getElementById('fc-sfs-valor').innerHTML = htmlSfsValor;
         document.getElementById('fc-sft-peso').innerHTML = htmlSftPeso;
         document.getElementById('fc-sft-valor').innerHTML = htmlSftValor;
+        document.getElementById('fc-dap-peso').innerHTML = htmlDapPeso;
+        document.getElementById('fc-dap-valor').innerHTML = htmlDapValor;
+        document.getElementById('fc-map-peso').innerHTML = htmlMapPeso;
+        document.getElementById('fc-map-valor').innerHTML = htmlMapValor;
         document.getElementById('fc-kcl-peso').innerHTML = htmlKclPeso;
         document.getElementById('fc-kcl-valor').innerHTML = htmlKclValor;
         document.getElementById('g1-formula').innerHTML = htmlG1Formula;
@@ -1707,6 +1851,12 @@
         document.getElementById('g2-formula').innerHTML = htmlG2Formula;
         document.getElementById('g2-qtd').innerHTML = htmlG2Qtd;
         document.getElementById('g2-custo').innerHTML = htmlG2Custo;
+        document.getElementById('g3-formula').innerHTML = htmlG3Formula;
+        document.getElementById('g3-qtd').innerHTML = htmlG3Qtd;
+        document.getElementById('g3-custo').innerHTML = htmlG3Custo;
+        document.getElementById('g4-formula').innerHTML = htmlG4Formula;
+        document.getElementById('g4-qtd').innerHTML = htmlG4Qtd;
+        document.getElementById('g4-custo').innerHTML = htmlG4Custo;
       }
       const notaElem = document.getElementById('nota-cobertura');
         if (notaElem) {
@@ -2220,6 +2370,8 @@
           ['Ureia', extrairLinhasRicasCelula('fc-ureia-peso')],
           ['Superfosfato Simples (SFS)', extrairLinhasRicasCelula('fc-sfs-peso')],
           ['Superfosfato Triplo (SFT)', extrairLinhasRicasCelula('fc-sft-peso')],
+          ['Fosfato Diamônico (DAP)', extrairLinhasRicasCelula('fc-dap-peso')],
+          ['Fosfato Monoamônico (MAP)', extrairLinhasRicasCelula('fc-map-peso')],
           ['Cloreto de Potássio (KCl)', extrairLinhasRicasCelula('fc-kcl-peso')]
         ],
         ['left', 'left']
@@ -2241,6 +2393,18 @@
             extrairLinhasRicasCelula('g2-formula'),
             extrairLinhasRicasCelula('g2-qtd'),
             extrairLinhasRicasCelula('g2-custo')
+          ],
+          [
+            [{ segments: [{ text: 'Grupo 3: ', bold: true }, { text: 'DAP + Sulf. de Amônio + SFT + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            extrairLinhasRicasCelula('g3-formula'),
+            extrairLinhasRicasCelula('g3-qtd'),
+            extrairLinhasRicasCelula('g3-custo')
+          ],
+          [
+            [{ segments: [{ text: 'Grupo 4: ', bold: true }, { text: 'MAP + Sulf. de Amônio + SFT + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            extrairLinhasRicasCelula('g4-formula'),
+            extrairLinhasRicasCelula('g4-qtd'),
+            extrairLinhasRicasCelula('g4-custo')
           ]
         ],
         ['left', 'center', 'center', 'center']
@@ -2504,6 +2668,8 @@
       'preco_ureia',
       'preco_sfs',
       'preco_sft',
+      'preco_dap',
+      'preco_map',
       'preco_kcl'
     ];
     function carregarPrecos() {
