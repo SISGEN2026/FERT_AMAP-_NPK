@@ -989,7 +989,7 @@
               </tr>
               <tr>
                 <td>Cloreto de Potássio</td>
-                <td>50% K₂O</td>
+                <td>58% K₂O</td>
                 <td><input type="number" class="input-table-price" id="preco_kcl" value="0,00" step="0.01" oninput="salvarEcalcular()"></td>
               </tr>
             </tbody>
@@ -1613,9 +1613,9 @@
         const dapRes = calcularFosfatoComComplemento(dose_n, dose_p2o5, 0.17, 0.45, preco_dap, preco_samonio, preco_sft);
         const mapRes = calcularFosfatoComComplemento(dose_n, dose_p2o5, 0.09, 0.48, preco_map, preco_samonio, preco_sft);
         
-        const kcl_peso = dose_k2o / 0.50;
-        const kcl_plantio = dose_k2o_plantio / 0.50;
-        const kcl_cob = dose_k2o_cobertura / 0.50;
+        const kcl_peso = dose_k2o / 0.58;
+        const kcl_plantio = dose_k2o_plantio / 0.58;
+        const kcl_cob = dose_k2o_cobertura / 0.58;
         if (dose_n_cobertura > 0) {
           document.getElementById('fc-samonio-peso').innerHTML = `${formatNum(samonio_peso)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(samonio_plantio)}<br>Cobertura: ${formatNum(samonio_cob)}</span>`;
           document.getElementById('fc-ureia-peso').innerHTML = `${formatNum(ureia_peso)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(ureia_plantio)}<br>Cobertura: ${formatNum(ureia_cob)}</span>`;
