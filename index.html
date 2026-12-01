@@ -1734,22 +1734,38 @@
           const v_map = mapAno.custo;
           const v_kcl = p_kcl * preco_kcl;
           const pref = anoNum === 1 ? "Ano 1" : `Ano ${anoNum} (Cobertura)`;
+          const prefAno1SemCob = "Ano 1 (Plantio)";
           const prefCurto = anoNum === 1 ? "Ano 1" : `Ano ${anoNum}`;
           if (anoNum === 1) {
-            htmlSamonioPeso += `<strong>${pref}:</strong> ${formatNum(p_samonio)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dn_p/0.20)} | Cobertura: ${formatNum(dn_c/0.20)}</span>`;
-            htmlUreiaPeso += `<strong>${pref}:</strong> ${formatNum(p_ureia)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dn_p/0.45)} | Cobertura: ${formatNum(dn_c/0.45)}</span>`;
-            htmlSfsPeso += `<strong>${pref}:</strong> ${formatNum(p_sfs)}`;
-            htmlSftPeso += `<strong>${pref}:</strong> ${formatNum(p_sft)}`;
-            htmlDapPeso += `<strong>${pref}:</strong> ${dapAno.textoQtd}`;
-            htmlMapPeso += `<strong>${pref}:</strong> ${mapAno.textoQtd}`;
-            htmlKclPeso += `<strong>${pref}:</strong> ${formatNum(p_kcl)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dk_p/0.58)} | Cobertura: ${formatNum(dk_c/0.58)}</span>`;
-            htmlSamonioValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_samonio)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
-            htmlUreiaValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_ureia)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
+            if (dn_c > 0) {
+              htmlSamonioPeso += `<strong>${pref}:</strong> ${formatNum(p_samonio)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dn_p/0.20)} | Cobertura: ${formatNum(dn_c/0.20)}</span>`;
+              htmlUreiaPeso += `<strong>${pref}:</strong> ${formatNum(p_ureia)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dn_p/0.45)} | Cobertura: ${formatNum(dn_c/0.45)}</span>`;
+            } else {
+              htmlSamonioPeso += `<strong>${prefAno1SemCob}:</strong> ${formatNum(p_samonio)}`;
+              htmlUreiaPeso += `<strong>${prefAno1SemCob}:</strong> ${formatNum(p_ureia)}`;
+            }
+            htmlSfsPeso += `<strong>${prefAno1SemCob}:</strong> ${formatNum(p_sfs)}`;
+            htmlSftPeso += `<strong>${prefAno1SemCob}:</strong> ${formatNum(p_sft)}`;
+            htmlDapPeso += `<strong>${prefAno1SemCob}:</strong> ${dapAno.textoQtd}`;
+            htmlMapPeso += `<strong>${prefAno1SemCob}:</strong> ${mapAno.textoQtd}`;
+            if (dk_c > 0) {
+              htmlKclPeso += `<strong>${pref}:</strong> ${formatNum(p_kcl)}<br><span style="font-size:0.68rem; color:#555; font-weight:normal;">${rotuloEtapa} ${formatNum(dk_p/0.58)} | Cobertura: ${formatNum(dk_c/0.58)}</span>`;
+            } else {
+              htmlKclPeso += `<strong>${prefAno1SemCob}:</strong> ${formatNum(p_kcl)}`;
+            }
+            htmlSamonioValor += dn_c > 0
+              ? `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_samonio)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`
+              : `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_samonio)}`;
+            htmlUreiaValor += dn_c > 0
+              ? `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_ureia)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`
+              : `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_ureia)}`;
             htmlSfsValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sfs)}`;
             htmlSftValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_sft)}`;
             htmlDapValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_dap)}`;
             htmlMapValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_map)}`;
-            htmlKclValor += `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_kcl)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`;
+            htmlKclValor += dk_c > 0
+              ? `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_kcl)}<br><span style="font-size:0.68rem; color:transparent; user-select:none;">&nbsp;</span>`
+              : `<strong>${prefCurto}:</strong> R$ ${formatMoeda(v_kcl)}`;
           } else {
             htmlSamonioPeso += `<br><strong>${pref}:</strong> ${formatNum(p_samonio)}`;
             htmlUreiaPeso += `<br><strong>${pref}:</strong> ${formatNum(p_ureia)}`;
