@@ -898,7 +898,7 @@
                 <th style="width: 40%;">Grupo / Fontes Utilizadas</th>
                 <th class="col-nowrap text-center" style="width: 20%;">Formulação N-P-K</th>
                 <th class="col-nowrap text-center" style="width: 20%;">Qtd (kg/ha)</th>
-                <th class="col-nowrap text-center" style="width: 20%;">Custo Total</th>
+                <th class="col-nowrap text-center" style="width: 20%;">Custo Total (R$)</th>
               </tr>
             </thead>
             <tbody>
@@ -1405,10 +1405,10 @@
       const custo = (qFosfato * precoFosfato) + (compSamonio * precoSamonio) + (compSft * precoSft);
       let textoQtd = `${formatNum(qFosfato)}`;
       if (compSamonio > 0) {
-        textoQtd += ` + ${formatNum(compSamonio)} de Sulf. de Amônio`;
+        textoQtd += `+${formatNum(compSamonio)} de S. de Amônio`;
       }
       if (compSft > 0) {
-        textoQtd += `+ ${formatNum(compSft)} de SFT`;
+        textoQtd += `+${formatNum(compSft)} de SFT`;
       }
       return {
         qFosfato,
@@ -1653,7 +1653,7 @@
           const p_perc = Math.round((dose_p2o5 / g1_total) * 100);
           const k_perc = Math.round((dose_k2o / g1_total) * 100);
           document.getElementById('g1-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g1-qtd').innerText = formatNum(g1_total) + "";
+          document.getElementById('g1-qtd').innerText = formatNum(g1_total);
           document.getElementById('g1-custo').innerText = "R$ " + formatMoeda((samonio_peso * preco_samonio) + (sft_peso * preco_sft) + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g1-formula').innerText = "0 - 0 - 0";
@@ -1665,7 +1665,7 @@
           const p_perc = Math.round((dose_p2o5 / g2_total) * 100);
           const k_perc = Math.round((dose_k2o / g2_total) * 100);
           document.getElementById('g2-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g2-qtd').innerText = formatNum(g2_total) + "";
+          document.getElementById('g2-qtd').innerText = formatNum(g2_total);
           document.getElementById('g2-custo').innerText = "R$ " + formatMoeda((ureia_peso * preco_ureia) + (sfs_peso * preco_sfs) + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g2-formula').innerText = "0 - 0 - 0";
@@ -1677,7 +1677,7 @@
           const p_perc = Math.round((dose_p2o5 / g3_total) * 100);
           const k_perc = Math.round((dose_k2o / g3_total) * 100);
           document.getElementById('g3-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g3-qtd').innerText = formatNum(g3_total) + "";
+          document.getElementById('g3-qtd').innerText = formatNum(g3_total);
           document.getElementById('g3-custo').innerText = "R$ " + formatMoeda(dapRes.custo + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g3-formula').innerText = "0 - 0 - 0";
@@ -1689,7 +1689,7 @@
           const p_perc = Math.round((dose_p2o5 / g4_total) * 100);
           const k_perc = Math.round((dose_k2o / g4_total) * 100);
           document.getElementById('g4-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g4-qtd').innerText = formatNum(g4_total) + "";
+          document.getElementById('g4-qtd').innerText = formatNum(g4_total);
           document.getElementById('g4-custo').innerText = "R$ " + formatMoeda(mapRes.custo + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g4-formula').innerText = "0 - 0 - 0";
@@ -1783,11 +1783,11 @@
             const p1 = Math.round((dp_tot / g1_tot) * 100);
             const k1 = Math.round((dk_tot / g1_tot) * 100);
             htmlG1Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n1} - ${p1} - ${k1}`;
-            htmlG1Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g1_tot)} kg/ha`;
+            htmlG1Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g1_tot)}`;
             htmlG1Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG1Ano)}`;
           } else {
             htmlG1Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
-            htmlG1Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG1Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00`;
             htmlG1Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
           }
           if (g2_tot > 0) {
@@ -1795,11 +1795,11 @@
             const p2 = Math.round((dp_tot / g2_tot) * 100);
             const k2 = Math.round((dk_tot / g2_tot) * 100);
             htmlG2Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n2} - ${p2} - ${k2}`;
-            htmlG2Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g2_tot)} kg/ha`;
+            htmlG2Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g2_tot)}`;
             htmlG2Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG2Ano)}`;
           } else {
             htmlG2Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
-            htmlG2Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG2Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00`;
             htmlG2Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
           }
           if (g3_tot > 0) {
@@ -1807,11 +1807,11 @@
             const p3 = Math.round((dp_tot / g3_tot) * 100);
             const k3 = Math.round((dk_tot / g3_tot) * 100);
             htmlG3Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n3} - ${p3} - ${k3}`;
-            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g3_tot)} kg/ha`;
+            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g3_tot)}`;
             htmlG3Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG3Ano)}`;
           } else {
             htmlG3Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
-            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG3Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00`;
             htmlG3Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
           }
           if (g4_tot > 0) {
@@ -1819,11 +1819,11 @@
             const p4 = Math.round((dp_tot / g4_tot) * 100);
             const k4 = Math.round((dk_tot / g4_tot) * 100);
             htmlG4Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${n4} - ${p4} - ${k4}`;
-            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g4_tot)} kg/ha`;
+            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> ${formatNum(g4_tot)}`;
             htmlG4Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ ${formatMoeda(custoG4Ano)}`;
           } else {
             htmlG4Formula += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0 - 0 - 0`;
-            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00 kg/ha`;
+            htmlG4Qtd += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> 0.00`;
             htmlG4Custo += `${anoNum > 1 ? '<br>' : ''}<strong>${prefCurto}:</strong> R$ 0,00`;
           }
         });
@@ -2395,13 +2395,13 @@
             extrairLinhasRicasCelula('g2-custo')
           ],
           [
-            [{ segments: [{ text: 'Grupo 3: ', bold: true }, { text: 'DAP + Sulf. de Amônio + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            [{ segments: [{ text: 'Grupo 3: ', bold: true }, { text: 'DAP + Sulf. de Amônio + SFT + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
             extrairLinhasRicasCelula('g3-formula'),
             extrairLinhasRicasCelula('g3-qtd'),
             extrairLinhasRicasCelula('g3-custo')
           ],
           [
-            [{ segments: [{ text: 'Grupo 4: ', bold: true }, { text: 'MAP + Sulf. de Amônio + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
+            [{ segments: [{ text: 'Grupo 4: ', bold: true }, { text: 'MAP + Sulf. de Amônio + SFT + KCl', bold: false }], size: 8.0, color: [0.15, 0.15, 0.15] }],
             extrairLinhasRicasCelula('g4-formula'),
             extrairLinhasRicasCelula('g4-qtd'),
             extrairLinhasRicasCelula('g4-custo')
@@ -2712,5 +2712,4 @@
   </script>
 </body>
 </html>
-
 
