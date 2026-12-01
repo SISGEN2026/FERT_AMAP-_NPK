@@ -1405,10 +1405,10 @@
       const custo = (qFosfato * precoFosfato) + (compSamonio * precoSamonio) + (compSft * precoSft);
       let textoQtd = `${formatNum(qFosfato)}`;
       if (compSamonio > 0) {
-        textoQtd += `+${formatNum(compSamonio)} de Sulf. de Amônio`;
+        textoQtd += ` + ${formatNum(compSamonio)} de Sulf. de Amônio`;
       }
       if (compSft > 0) {
-        textoQtd += `+${formatNum(compSft)} de SFT`;
+        textoQtd += ` + ${formatNum(compSft)} de SFT`;
       }
       return {
         qFosfato,
