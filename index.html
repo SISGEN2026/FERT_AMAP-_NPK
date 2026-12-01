@@ -1653,11 +1653,11 @@
           const p_perc = Math.round((dose_p2o5 / g1_total) * 100);
           const k_perc = Math.round((dose_k2o / g1_total) * 100);
           document.getElementById('g1-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g1-qtd').innerText = formatNum(g1_total) + " kg/ha";
+          document.getElementById('g1-qtd').innerText = formatNum(g1_total) + "";
           document.getElementById('g1-custo').innerText = "R$ " + formatMoeda((samonio_peso * preco_samonio) + (sft_peso * preco_sft) + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g1-formula').innerText = "0 - 0 - 0";
-          document.getElementById('g1-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g1-qtd').innerText = "0.00";
           document.getElementById('g1-custo').innerText = "R$ 0,00";
         }
         if (g2_total > 0) {
@@ -1665,11 +1665,11 @@
           const p_perc = Math.round((dose_p2o5 / g2_total) * 100);
           const k_perc = Math.round((dose_k2o / g2_total) * 100);
           document.getElementById('g2-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g2-qtd').innerText = formatNum(g2_total) + " kg/ha";
+          document.getElementById('g2-qtd').innerText = formatNum(g2_total) + "";
           document.getElementById('g2-custo').innerText = "R$ " + formatMoeda((ureia_peso * preco_ureia) + (sfs_peso * preco_sfs) + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g2-formula').innerText = "0 - 0 - 0";
-          document.getElementById('g2-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g2-qtd').innerText = "0.00";
           document.getElementById('g2-custo').innerText = "R$ 0,00";
         }
         if (g3_total > 0) {
@@ -1677,11 +1677,11 @@
           const p_perc = Math.round((dose_p2o5 / g3_total) * 100);
           const k_perc = Math.round((dose_k2o / g3_total) * 100);
           document.getElementById('g3-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g3-qtd').innerText = formatNum(g3_total) + " kg/ha";
+          document.getElementById('g3-qtd').innerText = formatNum(g3_total) + "";
           document.getElementById('g3-custo').innerText = "R$ " + formatMoeda(dapRes.custo + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g3-formula').innerText = "0 - 0 - 0";
-          document.getElementById('g3-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g3-qtd').innerText = "0.00";
           document.getElementById('g3-custo').innerText = "R$ 0,00";
         }
         if (g4_total > 0) {
@@ -1689,11 +1689,11 @@
           const p_perc = Math.round((dose_p2o5 / g4_total) * 100);
           const k_perc = Math.round((dose_k2o / g4_total) * 100);
           document.getElementById('g4-formula').innerText = `${n_perc} - ${p_perc} - ${k_perc}`;
-          document.getElementById('g4-qtd').innerText = formatNum(g4_total) + " kg/ha";
+          document.getElementById('g4-qtd').innerText = formatNum(g4_total) + "";
           document.getElementById('g4-custo').innerText = "R$ " + formatMoeda(mapRes.custo + (kcl_peso * preco_kcl));
         } else {
           document.getElementById('g4-formula').innerText = "0 - 0 - 0";
-          document.getElementById('g4-qtd').innerText = "0.00 kg/ha";
+          document.getElementById('g4-qtd').innerText = "0.00";
           document.getElementById('g4-custo').innerText = "R$ 0,00";
         }
       } else {
